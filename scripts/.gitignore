@@ -1,0 +1,12 @@
+.env
+node_modules/
+target/
+.next/
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+build/
+.dart_tool/
+*.log
