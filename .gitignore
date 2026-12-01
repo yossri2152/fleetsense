@@ -10,3 +10,4 @@ __pycache__/
 build/
 .dart_tool/
 *.log
+gitleaks-results.sarif

@@ -1,0 +1,60 @@
+{
+  "realm": "fleetsense",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 600,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN" },
+      { "name": "MANAGER" },
+      { "name": "SALES" },
+      { "name": "DRIVER" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "fleetsense-web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000"]
+    },
+    {
+      "clientId": "fleetsense-mobile",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["fleetsense://callback"]
+    }
+  ],
+  "users": [
+    {
+      "username": "mehdi", "email": "mehdi@fleetsense.local", "enabled": true,
+      "firstName": "Mehdi", "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "Test1234!", "temporary": false }],
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "salma", "email": "salma@fleetsense.local", "enabled": true,
+      "firstName": "Salma", "lastName": "Gestionnaire",
+      "credentials": [{ "type": "password", "value": "Test1234!", "temporary": false }],
+      "realmRoles": ["MANAGER"]
+    },
+    {
+      "username": "nadia", "email": "nadia@fleetsense.local", "enabled": true,
+      "firstName": "Nadia", "lastName": "Commerciale",
+      "credentials": [{ "type": "password", "value": "Test1234!", "temporary": false }],
+      "realmRoles": ["SALES"]
+    },
+    {
+      "username": "karim", "email": "karim@fleetsense.local", "enabled": true,
+      "firstName": "Karim", "lastName": "Chauffeur",
+      "credentials": [{ "type": "password", "value": "Test1234!", "temporary": false }],
+      "realmRoles": ["DRIVER"]
+    }
+  ]
+}
