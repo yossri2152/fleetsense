@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: fleet-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fleetsense
+    username: fleetsense
+    password: change_me_locally
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/fleetsense
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
