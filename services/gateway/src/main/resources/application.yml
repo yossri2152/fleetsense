@@ -26,6 +26,12 @@ spring:
                 - Path=/api/orders/**,/api/shipments/**
               filters:
                 - StripPrefix=1
+            - id: alerts
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/alerts/**
+              filters:
+                - StripPrefix=1
 
 management:
   endpoints:

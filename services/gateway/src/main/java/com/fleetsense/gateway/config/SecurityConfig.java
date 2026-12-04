@@ -29,7 +29,7 @@ public class SecurityConfig {
                 .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                 // Redirection d'erreur interne (service aval absent, etc.) : sans cela, 403 trompeur
                 .requestMatchers("/error").permitAll()
-                .requestMatchers("/api/vehicles/**", "/api/work-orders/**", "/api/costs/**")
+                                .requestMatchers("/api/vehicles/**", "/api/work-orders/**", "/api/costs/**", "/api/alerts/**")
                     .hasAnyRole("MANAGER", "ADMIN")
                 .requestMatchers("/api/missions/**")
                     .hasAnyRole("DRIVER", "MANAGER", "ADMIN")
