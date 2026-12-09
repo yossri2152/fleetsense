@@ -8,6 +8,7 @@ export async function GET() {
 
   jar.delete(SESSION_COOKIE);
   jar.delete("fs_id_token");
+  jar.delete("fs_refresh");
 
   const url = new URL(`${ISSUER}/protocol/openid-connect/logout`);
   url.searchParams.set("client_id", CLIENT_ID);

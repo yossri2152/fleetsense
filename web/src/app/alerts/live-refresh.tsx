@@ -8,10 +8,15 @@ export default function LiveRefresh() {
 
   useEffect(() => {
     const es = new EventSource("/api/alerts/stream");
-    es.addEventListener("change", () => router.refresh());
-    es.addEventListener("unauthorized", () => {
+    const renew = () => {
       es.close();
-      window.location.href = "/login";
+      window.location.href = "/api/auth/refresh?next=/alerts";
+    };
+    es.addEventListener("change", () => router.refresh());
+    es.addEventListener("unauthorized", renew);
+    // 401 au demarrage du flux : EventSource se ferme definitivement
+    es.addEventListener("error", () => {
+      if (es.readyState === EventSource.CLOSED) renew();
     });
     return () => es.close();
   }, [router]);

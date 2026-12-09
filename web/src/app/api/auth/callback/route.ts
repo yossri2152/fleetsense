@@ -53,6 +53,17 @@ export async function GET(req: NextRequest) {
     });
   }
 
+  // Renouvellement du jeton d'acces (voir /api/auth/refresh)
+  if (tokens.refresh_token) {
+    jar.set("fs_refresh", tokens.refresh_token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure,
+      path: "/",
+      maxAge: tokens.refresh_expires_in ?? 1800,
+    });
+  }
+
   // Ergonomie uniquement : la Gateway applique les vrais droits.
   let target = "/alerts";
   try {
