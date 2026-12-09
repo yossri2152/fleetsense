@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { GATEWAY_URL, SESSION_COOKIE } from "@/lib/auth";
+import { ackAlert } from "./actions";
 
 type Alert = {
   alertId: number;
@@ -52,6 +53,14 @@ async function AlertList() {
           </div>
           <div>{a.vehicleId} : {a.message}</div>
           <div className="text-xs opacity-70">{new Date(a.createdAt).toLocaleString("fr-FR")}</div>
+          {a.status === "OPEN" && (
+            <form action={ackAlert} className="mt-3">
+              <input type="hidden" name="id" value={a.alertId} />
+              <button type="submit" className="rounded bg-teal-700 px-3 py-1 text-sm text-white">
+                Prendre en charge
+              </button>
+            </form>
+          )}
         </li>
       ))}
     </ul>
