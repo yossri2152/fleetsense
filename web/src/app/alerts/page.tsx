@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { GATEWAY_URL, SESSION_COOKIE } from "@/lib/auth";
 import { ackAlert } from "./actions";
+import LiveRefresh from "./live-refresh";
 
 type Alert = {
   alertId: number;
@@ -21,6 +22,7 @@ export default function AlertsPage() {
         <h1 className="text-2xl font-bold">Alertes</h1>
         <a href="/logout" className="text-sm underline">Deconnexion</a>
       </div>
+      <LiveRefresh />
       <Suspense fallback={<p>Chargement des alertes...</p>}>
         <AlertList />
       </Suspense>
