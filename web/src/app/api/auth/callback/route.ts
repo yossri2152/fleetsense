@@ -53,5 +53,17 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  return NextResponse.redirect(`${APP_URL}/alerts`);
+  // Ergonomie uniquement : la Gateway applique les vrais droits.
+  let target = "/alerts";
+  try {
+    const payload = JSON.parse(
+      Buffer.from(String(tokens.access_token).split(".")[1], "base64url").toString("utf8"),
+    );
+    const roles: string[] = payload?.realm_access?.roles ?? [];
+    if (roles.includes("SALES")) target = "/orders";
+  } catch {
+    // jeton illisible : destination par defaut
+  }
+
+  return NextResponse.redirect(`${APP_URL}${target}`);
 }
