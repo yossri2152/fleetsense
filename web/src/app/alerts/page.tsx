@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { GATEWAY_URL, SESSION_COOKIE } from "@/lib/auth";
+import { PageShell } from "@/components/page-shell";
+import { StatusBadge } from "@/components/status-badge";
 import { ackAlert } from "./actions";
 import LiveRefresh from "./live-refresh";
 
@@ -17,16 +19,12 @@ type Alert = {
 
 export default function AlertsPage() {
   return (
-    <main className="mx-auto max-w-3xl p-8">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Alertes</h1>
-        <a href="/logout" className="text-sm underline">Deconnexion</a>
-      </div>
+    <PageShell title="Alertes">
       <LiveRefresh />
       <Suspense fallback={<p>Chargement des alertes...</p>}>
         <AlertList />
       </Suspense>
-    </main>
+    </PageShell>
   );
 }
 
@@ -48,17 +46,24 @@ async function AlertList() {
   return (
     <ul className="space-y-3">
       {alerts.map((a) => (
-        <li key={a.alertId} className="rounded border p-4">
-          <div className="flex justify-between">
-            <strong>{a.severity === "CRITICAL" ? "! CRITIQUE" : a.severity} · {a.type}</strong>
-            <span className="text-sm">{a.status}</span>
+        <li key={a.alertId} className="rounded-lg border border-line bg-card p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <StatusBadge value={a.severity} />
+              <strong>{a.type}</strong>
+            </div>
+            <StatusBadge value={a.status} />
           </div>
-          <div>{a.vehicleId} : {a.message}</div>
-          <div className="text-xs opacity-70">{new Date(a.createdAt).toLocaleString("fr-FR")}</div>
+          <div className="mt-2">
+            {a.vehicleId} : {a.message}
+          </div>
+          <div className="text-xs text-muted">
+            {new Date(a.createdAt).toLocaleString("fr-FR")}
+          </div>
           {a.status === "OPEN" && (
             <form action={ackAlert} className="mt-3">
               <input type="hidden" name="id" value={a.alertId} />
-              <button type="submit" className="rounded bg-teal-700 px-3 py-1 text-sm text-white">
+              <button type="submit" className="rounded bg-primary px-3 py-1 text-sm text-white">
                 Prendre en charge
               </button>
             </form>
