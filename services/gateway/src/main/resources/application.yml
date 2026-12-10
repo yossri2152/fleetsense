@@ -32,6 +32,12 @@ spring:
                 - Path=/api/alerts/**
               filters:
                 - StripPrefix=1
+            - id: positions
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/positions
+              filters:
+                - StripPrefix=1
 
 management:
   endpoints:
