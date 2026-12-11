@@ -18,10 +18,13 @@ public class TelemetryConsumer {
     private final OverheatRule overheat = new OverheatRule(105.0, 3);
     private final JdbcTemplate jdbc;
     private final KafkaTemplate<String, String> kafka;
+    private final ColdChainService coldChain;
 
-    public TelemetryConsumer(JdbcTemplate jdbc, KafkaTemplate<String, String> kafka) {
+    public TelemetryConsumer(JdbcTemplate jdbc, KafkaTemplate<String, String> kafka,
+                             ColdChainService coldChain) {
         this.jdbc = jdbc;
         this.kafka = kafka;
+        this.coldChain = coldChain;
     }
 
     @KafkaListener(topics = "telemetry.raw")
@@ -59,5 +62,11 @@ public class TelemetryConsumer {
             kafka.send("alerts.created", m.vehicleId(), alert);
             log.info("ALERTE surchauffe {} a {} C", m.vehicleId(), temp);
         });
+
+        try {
+            coldChain.process(m);
+        } catch (Exception e) {
+            log.warn("Chaine du froid: erreur pour {}: {}", m.vehicleId(), e.getMessage());
+        }
     }
 }

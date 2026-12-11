@@ -46,7 +46,12 @@ class Truck:
         else:
             self.engine += self.rng.gauss(0, 0.2) + (90 - self.engine) * 0.02
 
-        self.trailer += self.rng.gauss(0, 0.05) + (self.setpoint - self.trailer) * 0.05
+        # Remorque : retour vers la consigne, sauf en scenario de panne froid
+        if self.scenario in ("door_open", "reefer_fail") and self.t > 10:
+            self.trailer += self.rng.gauss(0, 0.05)   # pas de rappel : la panne s'aggrave
+        else:
+            self.trailer += self.rng.gauss(0, 0.05) + (self.setpoint - self.trailer) * 0.05
+
         door_open = False
         reefer = "RUNNING"
 

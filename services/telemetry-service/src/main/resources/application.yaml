@@ -33,3 +33,6 @@ management:
     web:
       exposure:
         include: health
+fleetsense:
+  coldchain:
+    demo-max-seconds: 30
