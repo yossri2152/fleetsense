@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -24,11 +24,12 @@ jobs:
   build-services:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         service: [gateway, fleet-service, orders-service, alert-service, telemetry-service]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
