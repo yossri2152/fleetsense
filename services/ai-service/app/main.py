@@ -1,9 +1,10 @@
 import psycopg
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .config import DB_DSN, MIN_SCORE, TOP_K
 from .llm import chat, embed
+from .security import current_user
 
 app = FastAPI(title="FleetSense AI service")
 
@@ -48,7 +49,7 @@ def health():
 
 
 @app.post("/assistant/ask")
-def ask(req: AskRequest):
+def ask(req: AskRequest, user: dict = Depends(current_user)):
     qv = embed([f"search_query: {req.question}"])[0]
 
     with psycopg.connect(DB_DSN) as conn:

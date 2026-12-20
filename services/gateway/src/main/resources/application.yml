@@ -44,6 +44,12 @@ spring:
                 - Path=/api/cold-chain/**
               filters:
                 - StripPrefix=1
+            - id: assistant
+              uri: http://localhost:8085
+              predicates:
+                - Path=/api/assistant/**
+              filters:
+                - StripPrefix=1
 
 management:
   endpoints:
