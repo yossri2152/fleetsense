@@ -4,9 +4,11 @@ from pydantic import BaseModel, Field
 
 from .config import DB_DSN, MIN_SCORE, TOP_K
 from .llm import chat, embed
+from .proposal import router as proposal_router
 from .security import current_user
 
 app = FastAPI(title="FleetSense AI service")
+app.include_router(proposal_router)
 
 SYSTEM = (
     "Tu es l'assistant de maintenance et de chaine du froid de FleetSense. "
