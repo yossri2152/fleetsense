@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { APP_URL, CLIENT_ID, ISSUER, SESSION_COOKIE } from "@/lib/auth";
 
 // Destinations autorisees : evite une redirection ouverte via ?next=
-const ALLOWED = ["/alerts", "/orders"];
+const ALLOWED = ["/alerts", "/orders", "/map", "/assistant"];
 
 export async function GET(req: NextRequest) {
   const next = req.nextUrl.searchParams.get("next") ?? "/alerts";
