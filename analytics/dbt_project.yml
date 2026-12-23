@@ -1,0 +1,10 @@
+name: fleetsense_analytics
+version: "1.0.0"
+config-version: 2
+profile: fleetsense
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  fleetsense_analytics:
+    marts:
+      +materialized: table

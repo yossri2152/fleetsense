@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: dim_vehicle
+    columns:
+      - name: vehicle_id
+        data_tests: [unique, not_null]
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: fact_shipment
+    columns:
+      - name: shipment_id
+        data_tests: [unique, not_null]
+      - name: vehicle_id
+        data_tests:
+          - relationships:
+              to: ref('dim_vehicle')
+              field: vehicle_id
+      - name: customer_id
+        data_tests:
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+  - name: fact_cost
+    columns:
+      - name: vehicle_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_vehicle')
+              field: vehicle_id
+  - name: fact_maintenance
+    columns:
+      - name: work_order_id
+        data_tests: [unique, not_null]

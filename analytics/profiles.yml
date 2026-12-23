@@ -1,0 +1,12 @@
+fleetsense:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: fs-postgres
+      port: 5432
+      user: dbt_user
+      password: "{{ env_var('DBT_PWD') }}"
+      dbname: fleetsense
+      schema: analytics
+      threads: 2

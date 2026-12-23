@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: fleet
+    schema: public
+    tables:
+      - name: vehicle
+      - name: truck_type
+      - name: customer
+      - name: customer_order
+      - name: product_profile
+      - name: shipment
+      - name: cost_entry
+      - name: work_order
+      - name: alert
