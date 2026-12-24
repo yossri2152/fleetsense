@@ -3,7 +3,7 @@ fleetsense:
   outputs:
     dev:
       type: postgres
-      host: fs-postgres
+      host: "{{ env_var('DBT_HOST', 'fs-postgres') }}"
       port: 5432
       user: dbt_user
       password: "{{ env_var('DBT_PWD') }}"
