@@ -8,6 +8,11 @@ spring:
     url: jdbc:postgresql://localhost:5432/fleetsense
     username: fleetsense
     password: ${DB_PASSWORD:change_me_locally}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/fleetsense
   jpa:
     open-in-view: false
     hibernate:
