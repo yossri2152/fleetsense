@@ -139,7 +139,10 @@ jobs:
             -f data/sql/005_analytics_roles.sql
           psql -h localhost -U fleetsense -d fleetsense -v ON_ERROR_STOP=1 \
             -f data/sql/006_demo_analytics.sql
-      - name: Installer dbt
-        run: python -m pip install dbt-postgres==1.8.2
       - name: dbt build (modeles + tests)
-        run: dbt build --project-dir analytics --profiles-dir analytics
+        run: |
+          docker run --rm --network host \
+            -v "$PWD/analytics:/usr/app" -w /usr/app \
+            -e DBT_PROFILES_DIR=/usr/app -e DBT_HOST=localhost -e DBT_PWD \
+            -e DBT_TARGET_PATH=/tmp/target -e DBT_LOG_PATH=/tmp/logs \
+            ghcr.io/dbt-labs/dbt-postgres:1.8.2@sha256:8069ed1264a8e4c3305ea9a5a14246a0bbfe02146beedafe9c39209f75d93a07 build
