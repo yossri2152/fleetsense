@@ -7,7 +7,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/fleetsense
     username: fleetsense
-    password: change_me_locally
+    password: ${DB_PASSWORD:change_me_locally}
   jpa:
     open-in-view: false
     hibernate:
