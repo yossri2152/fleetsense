@@ -44,3 +44,13 @@ jobs:
         run: |
           python -m pip install semgrep
           semgrep scan --config p/owasp-top-ten --error --exclude node_modules --exclude .venv --exclude target
+
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Trivy (dependances)
+        run: |
+          docker run --rm -v "$PWD:/src" \
+            aquasec/trivy:0.58.1@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7 \
+            fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /src
