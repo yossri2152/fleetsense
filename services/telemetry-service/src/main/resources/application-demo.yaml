@@ -1,0 +1,5 @@
+# Profil de DEMONSTRATION uniquement : alerte de chaine du froid apres 30 s hors plage.
+# Activation : SPRING_PROFILES_ACTIVE=demo
+fleetsense:
+  coldchain:
+    demo-max-seconds: 30
