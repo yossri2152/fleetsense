@@ -4,6 +4,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -12,6 +14,8 @@ updates:
     directory: /web
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       minor-patch:
         update-types: ["minor", "patch"]
@@ -25,6 +29,8 @@ updates:
     directory: /services/ai-service
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       minor-patch:
         update-types: ["minor", "patch"]
@@ -32,6 +38,8 @@ updates:
     directory: /services/alert-service
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       spring:
         patterns: ["org.springframework*"]
@@ -41,6 +49,8 @@ updates:
     directory: /services/fleet-service
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       spring:
         patterns: ["org.springframework*"]
@@ -50,6 +60,8 @@ updates:
     directory: /services/gateway
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       spring:
         patterns: ["org.springframework*"]
@@ -59,6 +71,8 @@ updates:
     directory: /services/orders-service
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       spring:
         patterns: ["org.springframework*"]
@@ -68,6 +82,8 @@ updates:
     directory: /services/telemetry-service
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       spring:
         patterns: ["org.springframework*"]
