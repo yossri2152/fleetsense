@@ -107,6 +107,8 @@ docker compose --profile analytics up -d metabase
 
 Détails dans [analytics/metabase/README.md](analytics/metabase/README.md).
 
+![Tableau de bord Coûts et retards](docs/img/dashboard-couts-retards.png)
+
 ## Intégration continue
 
 Le workflow `ci.yml` construit et teste chaque service Java, le simulateur, `ai-service` (pytest), le `web` et exécute `dbt build` sur une base éphémère. Le workflow `security.yml` lance les contrôles de sécurité.
