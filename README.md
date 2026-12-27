@@ -118,5 +118,4 @@ Le workflow `ci.yml` construit et teste chaque service Java, le simulateur, `ai-
 - Données de démonstration fictives.
 - Metabase utilise sa base interne H2 (suffisant pour la démo, pas pour la production).
 - Couverture Trivy partielle pour les versions Maven gérées par le parent Spring Boot.
-- Les motifs d'ordres de travail ne sont pas encore stockés.
 - Dossiers `mobile/`, `bi/` et `tests/` réservés pour la suite (application chauffeur, tests d'intégration).

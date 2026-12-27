@@ -147,7 +147,8 @@ CREATE TABLE work_order (
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
   started_at  TIMESTAMPTZ,
   finished_at TIMESTAMPTZ,
-  cost_tnd    NUMERIC(10,2)
+  cost_tnd    NUMERIC(10,2),
+  reason      TEXT
 );
 
 -- ============ Coûts ============

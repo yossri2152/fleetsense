@@ -42,9 +42,9 @@ public class WorkOrderController {
         String reason = req.reason().replaceAll("\\s+", " ").trim();
 
         Integer id = jdbc.queryForObject("""
-            INSERT INTO work_order (vehicle_id, garage, priority, created_by)
-            VALUES (?, ?, ?, ?) RETURNING work_order_id""",
-            Integer.class, req.vehicleId(), req.garage(), req.priority(), "user:" + auth.getName());
+            INSERT INTO work_order (vehicle_id, garage, priority, created_by, reason)
+            VALUES (?, ?, ?, ?, ?) RETURNING work_order_id""",
+            Integer.class, req.vehicleId(), req.garage(), req.priority(), "user:" + auth.getName(), reason);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
             "workOrderId", id, "vehicleId", req.vehicleId(), "garage", req.garage(),
@@ -55,7 +55,7 @@ public class WorkOrderController {
     public List<Map<String, Object>> list() {
         return jdbc.queryForList("""
             SELECT work_order_id AS "workOrderId", vehicle_id AS "vehicleId", garage, priority,
-                   status, created_by AS "createdBy", created_at AS "createdAt"
+                   status, reason, created_by AS "createdBy", created_at AS "createdAt"
             FROM work_order ORDER BY work_order_id DESC LIMIT 50""");
     }
 }
