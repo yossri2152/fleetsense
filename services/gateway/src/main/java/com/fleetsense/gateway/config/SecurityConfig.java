@@ -38,7 +38,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/orders/**", "/api/shipments/**")
                     .hasAnyRole("MANAGER", "SALES", "ADMIN")
                 .requestMatchers("/api/orders/**", "/api/shipments/**")
-                    .hasAnyRole("MANAGER", "ADMIN", "DRIVER")
+                    .hasAnyRole("MANAGER", "ADMIN")
                 .anyRequest().denyAll())
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(keycloakConverter())));
         return http.build();

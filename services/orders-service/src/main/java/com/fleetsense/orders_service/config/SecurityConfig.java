@@ -27,10 +27,12 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/actuator/health", "/actuator/health/**", "/error").permitAll()
+                .requestMatchers("/missions/**")
+                    .hasAnyRole("DRIVER", "MANAGER", "ADMIN")
                 .requestMatchers(HttpMethod.GET, "/orders/**", "/shipments/**")
                     .hasAnyRole("MANAGER", "SALES", "ADMIN")
                 .requestMatchers("/orders/**", "/shipments/**")
-                    .hasAnyRole("MANAGER", "ADMIN", "DRIVER")
+                    .hasAnyRole("MANAGER", "ADMIN")
                 .anyRequest().denyAll())
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(keycloakConverter())));
         return http.build();

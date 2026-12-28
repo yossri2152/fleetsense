@@ -17,13 +17,13 @@ spring:
             - id: fleet
               uri: http://localhost:8081
               predicates:
-                - Path=/api/vehicles/**,/api/missions/**,/api/work-orders/**,/api/costs/**
+                - Path=/api/vehicles/**,/api/work-orders/**,/api/costs/**
               filters:
                 - StripPrefix=1
             - id: orders
               uri: http://localhost:8082
               predicates:
-                - Path=/api/orders/**,/api/shipments/**
+                - Path=/api/orders/**,/api/shipments/**,/api/missions/**
               filters:
                 - StripPrefix=1
             - id: alerts
