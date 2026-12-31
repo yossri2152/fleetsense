@@ -241,4 +241,44 @@ class MissionIntegrationTest {
     void salesCannotUseMissions() throws Exception {
         mvc.perform(get("/missions").with(as(newSub(), "SALES"))).andExpect(status().isForbidden());
     }
-}
+
+    @Test
+    void managerInvalidTransitionIs409() throws Exception {
+        int d = newDriver(newSub(), "Conducteur P1");
+        int s = newShipment(d, "TN-4521", "DELIVERED");
+
+        mvc.perform(patch("/shipments/" + s + "/status").with(as(newSub(), "MANAGER"))
+                .contentType(MediaType.APPLICATION_JSON).content(body("IN_TRANSIT")))
+            .andExpect(status().isConflict());
+        assertEquals("DELIVERED", dbStatus(s));
+    }
+
+    @Test
+    void managerValidTransitionIs200() throws Exception {
+        int d = newDriver(newSub(), "Conducteur P2");
+        int s = newShipment(d, "TN-4521", "LOADED");
+
+        mvc.perform(patch("/shipments/" + s + "/status").with(as(newSub(), "MANAGER"))
+                .contentType(MediaType.APPLICATION_JSON).content(body("IN_TRANSIT")))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("IN_TRANSIT"));
+        assertEquals("IN_TRANSIT", dbStatus(s));
+    }
+
+    @Test
+    void managerUnknownShipmentIs404() throws Exception {
+        mvc.perform(patch("/shipments/999999/status").with(as(newSub(), "MANAGER"))
+                .contentType(MediaType.APPLICATION_JSON).content(body("PREPARED")))
+            .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void managerUnknownStatusValueIs400() throws Exception {
+        int d = newDriver(newSub(), "Conducteur P3");
+        int s = newShipment(d, "TN-4521", "IN_TRANSIT");
+
+        mvc.perform(patch("/shipments/" + s + "/status").with(as(newSub(), "MANAGER"))
+                .contentType(MediaType.APPLICATION_JSON).content(body("FOO")))
+            .andExpect(status().isBadRequest());
+        assertEquals("IN_TRANSIT", dbStatus(s));
+    }}
