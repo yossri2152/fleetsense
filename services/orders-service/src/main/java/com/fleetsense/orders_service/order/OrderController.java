@@ -2,6 +2,7 @@ package com.fleetsense.orders_service.order;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,6 +11,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.fleetsense.orders_service.mission.MissionTransitions;
 
 import jakarta.validation.Valid;
 
@@ -54,11 +58,14 @@ public class OrderController {
 
     @PatchMapping("/shipments/{id}/status")
     @Transactional
-    public ResponseEntity<Shipment> updateStatus(@PathVariable Integer id,
-                                                 @Valid @RequestBody StatusUpdate body) {
-        return shipments.findById(id).map(s -> {
-            s.setStatus(body.status());
-            return ResponseEntity.ok(s);
-        }).orElse(ResponseEntity.notFound().build());
+    public Shipment updateStatus(@PathVariable Integer id, @Valid @RequestBody StatusUpdate body) {
+        Shipment s = shipments.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Livraison introuvable"));
+        if (!MissionTransitions.allowed(s.getStatus(), body.status())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                "Transition interdite : " + s.getStatus() + " -> " + body.status());
+        }
+        s.setStatus(body.status());
+        return s;
     }
 }
